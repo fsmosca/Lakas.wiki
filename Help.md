@@ -1,15 +1,15 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.1.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
+usage: Lakas v0.4.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
                     [--depth DEPTH] [--optimizer OPTIMIZER] [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING]
                     [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER]
                     [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
-                    [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA]
-                    [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION] [--budget BUDGET]
-                    [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET]
-                    [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param] [--match-manager MATCH_MANAGER]
-                    --opening-file OPENING_FILE [--variant VARIANT] --input-param INPUT_PARAM
+                    [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
+                    [--bo-initialization BO_INITIALIZATION] [--budget BUDGET] [--concurrency CONCURRENCY]
+                    [--games-per-budget GAMES_PER_BUDGET] [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param]
+                    [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
+                    [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE] --input-param INPUT_PARAM
 
 Parameter optimizer using nevergrad library.
 
@@ -88,6 +88,10 @@ optional arguments:
   --opening-file OPENING_FILE
                         Start opening filename in epd format.
   --variant VARIANT     Game variant, default=normal
+  --input-data-file INPUT_DATA_FILE
+                        Load the saved data to continue the optimization.
+  --output-data-file OUTPUT_DATA_FILE
+                        Save optimization data to this file.
   --input-param INPUT_PARAM
                         The parameters that will be optimized.
                         Example 1 with 1 parameter:
@@ -95,5 +99,5 @@ optional arguments:
                         Example 2 with 2 parameters:
                         --input-param "{'pawn': {'init': 92, 'lower': 90, 'upper': 120}}, 'knight': {'init': 300, 'lower': 250, 'upper': 350}}"
 
-Lakas v0.1.0
+Lakas v0.4.0
 ```
