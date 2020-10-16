@@ -1,15 +1,17 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.4.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
+usage: Lakas v0.9.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
                     [--depth DEPTH] [--optimizer OPTIMIZER] [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING]
                     [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER]
                     [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
-                    [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
-                    [--bo-initialization BO_INITIALIZATION] [--budget BUDGET] [--concurrency CONCURRENCY]
-                    [--games-per-budget GAMES_PER_BUDGET] [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param]
-                    [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
-                    [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE] --input-param INPUT_PARAM
+                    [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA]
+                    [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
+                    [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--budget BUDGET] [--concurrency CONCURRENCY]
+                    [--games-per-budget GAMES_PER_BUDGET] [--best-result-threshold BEST_RESULT_THRESHOLD]
+                    [--use-best-param] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
+                    [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
+                    [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM
 
 Parameter optimizer using nevergrad library.
 
@@ -71,6 +73,10 @@ optional arguments:
                         Parameter for bayesopt optimizer. Can be Hammersley or random or LHS, default=Hammersley.
                         Example:
                         --optimizer bayesopt --bo-initialization random ...
+  --bo-gp-param-alpha BO_GP_PARAM_ALPHA
+                        Parameter for bayesopt optimizer on gaussian process regressor, default=0.001.
+                        Example:
+                        --optimizer bayesopt --bo-gp-param-alpha 0.05 ...
   --budget BUDGET       Iterations to execute, default=1000.
   --concurrency CONCURRENCY
                         Number of game matches to run concurrently, default=1.
@@ -81,8 +87,8 @@ optional arguments:
                         When match result is this number or more, update the best param, default=0.5.
                         When the flag --use-best-param is enabled, the best param will be used by the
                         base engine against the test engine that uses the param from the optimizer.
-  --use-best-param      Use best param for the base engine. A param becomes best if it defeats the
-                        test engine by --best-result-threshold value.
+  --use-best-param      Use best param for the base engine. A param becomes best if it defeats or equalize the
+                        current best by --best-result-threshold value.
   --match-manager MATCH_MANAGER
                         Match manager name, can be cutechess or duel, default=cutechess.
   --opening-file OPENING_FILE
@@ -92,6 +98,8 @@ optional arguments:
                         Load the saved data to continue the optimization.
   --output-data-file OUTPUT_DATA_FILE
                         Save optimization data to this file.
+  --optimizer-log-file OPTIMIZER_LOG_FILE
+                        The filename of the log of certain optimization session. This file can be used to create a plot. Default=log_nevergrad.txt, Mode=append.
   --input-param INPUT_PARAM
                         The parameters that will be optimized.
                         Example 1 with 1 parameter:
@@ -99,5 +107,5 @@ optional arguments:
                         Example 2 with 2 parameters:
                         --input-param "{'pawn': {'init': 92, 'lower': 90, 'upper': 120}}, 'knight': {'init': 300, 'lower': 250, 'upper': 350}}"
 
-Lakas v0.4.0
+Lakas v0.9.0
 ```
