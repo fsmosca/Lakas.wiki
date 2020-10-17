@@ -53,6 +53,12 @@ best: option.KingAttackWeights[2]=0 option.RazorMargin=636 option.eMobilityBonus
 best: option.KingAttackWeights[2]=87 option.RazorMargin=509 option.eMobilityBonus[0][7]=23 option.eMobilityBonus[3][21]=137 option.eThreatByKing=61 option.eThreatByPawnPush=53 option.eThreatByRook[1]=22 option.mMobilityBonus[1][7]=58 option.mThreatByMinor[3]=55
 ```
 
+#### 5. BayesOpt 
+`--optimizer bayesopt --bo-utility-kind ucb` 
+```
+best: 
+```
+
 ## Result table
 Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
