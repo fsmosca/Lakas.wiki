@@ -17,23 +17,51 @@ The loss is just the result of the optimizer param against the default param in 
 --input-param "{'RazorMargin': {'init':527, 'lower':100, 'upper':700}, 'KingAttackWeights[2]': {'init':81, 'lower':0, 'upper':150}, 'eMobilityBonus[0][7]': {'init':20, 'lower':-20, 'upper':50}, 'mMobilityBonus[1][7]': {'init':63, 'lower':-50, 'upper':150}, 'eMobilityBonus[3][21]': {'init':168, 'lower':50, 'upper':250}, 'eThreatByRook[1]': {'init':46, 'lower':0, 'upper':150}, 'mThreatByMinor[3]': {'init':77, 'lower':0, 'upper':150}, 'eThreatByKing': {'init':89, 'lower':10, 'upper':150}, 'eThreatByPawnPush': {'init':39, 'lower':0, 'upper':100}}"
 ```
 
-## Algorithms
-1. OneplusOne  
-`--optimizer oneplusone`
-2. TBPSA  
-`--optimizer tbpsa`
-3. BayesOpt or Bayessian Optimization  
-`--optimizer bayesopt --bo-utility-kind ei`
-4. BayesOpt or Bayessian Optimization  
-`--optimizer bayesopt --bo-utility-kind poi`
+## Default param values
+```
+init param: {'KingAttackWeights[2]': 81, 'RazorMargin': 527, 'eMobilityBonus[0][7]': 20, 'eMobilityBonus[3][21]': 168, 'eThreatByKing': 89, 'eThreatByPawnPush': 39, 'eThreatByRook[1]': 46, 'mMobilityBonus[1][7]': 63, 'mThreatByMinor[3]': 77}
+```
+
+## Sample command line
+```
+python -u lakas.py --optimizer oneplusone --output-data-file oneplusone_t1.dat --optimizer-log-file opt_log_t1.txt --depth 6 --base-time-sec 30 --budget 100 --games-per-budget 1000 --concurrency 6 --engine ./engines/stockfish-modern/stockfish.exe --input-param "{'RazorMargin': {'init':527, 'lower':100, 'upper':700}, 'KingAttackWeights[2]': {'init':81, 'lower':0, 'upper':150}, 'eMobilityBonus[0][7]': {'init':20, 'lower':-20, 'upper':50}, 'mMobilityBonus[1][7]': {'init':63, 'lower':-50, 'upper':150}, 'eMobilityBonus[3][21]': {'init':168, 'lower':50, 'upper':250}, 'eThreatByRook[1]': {'init':46, 'lower':0, 'upper':150}, 'mThreatByMinor[3]': {'init':77, 'lower':0, 'upper':150}, 'eThreatByKing': {'init':89, 'lower':10, 'upper':150}, 'eThreatByPawnPush': {'init':39, 'lower':0, 'upper':100}}" --opening-file ./start_opening/ogpt_chess_startpos.epd
+```
+
+## Optimizers
+
+#### 1. OneplusOne  
+`--optimizer oneplusone`  
+```
+best: option.KingAttackWeights[2]=36 option.RazorMargin=568 option.eMobilityBonus[0][7]=6 option.eMobilityBonus[3][21]=192 option.eThreatByKing=110 option.eThreatByPawnPush=56 option.eThreatByRook[1]=111 option.mMobilityBonus[1][7]=69 option.mThreatByMinor[3]=2
+```
+
+#### 2. TBPSA  
+`--optimizer tbpsa`  
+```
+best: option.KingAttackWeights[2]=71 option.RazorMargin=504 option.eMobilityBonus[0][7]=12 option.eMobilityBonus[3][21]=194 option.eThreatByKing=101 option.eThreatByPawnPush=39 option.eThreatByRook[1]=41 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=79
+```
+
+#### 3. BayesOpt or Bayessian Optimization  
+`--optimizer bayesopt --bo-utility-kind ei`  
+```
+best: option.KingAttackWeights[2]=0 option.RazorMargin=636 option.eMobilityBonus[0][7]=-20 option.eMobilityBonus[3][21]=148 option.eThreatByKing=84 option.eThreatByPawnPush=52 option.eThreatByRook[1]=35 option.mMobilityBonus[1][7]=126 option.mThreatByMinor[3]=83
+```
+
+#### 4. BayesOpt or Bayessian Optimization  
+`--optimizer bayesopt --bo-utility-kind poi`  
+```
+best: option.KingAttackWeights[2]=87 option.RazorMargin=509 option.eMobilityBonus[0][7]=23 option.eMobilityBonus[3][21]=137 option.eThreatByKing=61 option.eThreatByPawnPush=53 option.eThreatByRook[1]=22 option.mMobilityBonus[1][7]=58 option.mThreatByMinor[3]=55
+```
 
 ## Result table
+Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
 <table>
   <thead>
     <tr>
-      <th><sub>Num</sub></th>
+      <th><sub>TestNum</sub></th>
       <th><sub>Optimizer</sub></th>
+      <th><sub>UtilityKind</sub></th>
       <th><sub>Elo</sub></th>
       <th><sub>Error</sub></th>
     </tr>
@@ -43,24 +71,35 @@ The loss is just the result of the optimizer param against the default param in 
     <tr>
       <th><sub>1</sub></th>
       <th><sub>OnePlusOne</sub></th>
+      <th><sub>n.a</sub></th>
       <th><sub>-8.1</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>2</sub></th>
       <th><sub>TBPSA</sub></th> 
+      <th><sub>n.a</sub></th>
       <th><sub>+0.6</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>3</sub></th>
-      <th><sub>BayesOpt ei</sub></th>
+      <th><sub>BayesOpt</sub></th>
+      <th><sub>ei</sub></th>
       <th><sub>-5.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>4</sub></th>
-      <th><sub>BayesOpt poi</sub></th>
+      <th><sub>BayesOpt</sub></th>
+      <th><sub>poi</sub></th>
+      <th><sub>+1.8</sub></th>
+      <th><sub>+/- 6.4</sub></th>
+    </tr>
+    <tr>
+      <th><sub>5</sub></th>
+      <th><sub>BayesOpt</sub></th>
+      <th><sub>ucb</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
     </tr>
