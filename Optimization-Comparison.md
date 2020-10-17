@@ -47,7 +47,7 @@ best: option.KingAttackWeights[2]=71 option.RazorMargin=504 option.eMobilityBonu
 best: option.KingAttackWeights[2]=0 option.RazorMargin=636 option.eMobilityBonus[0][7]=-20 option.eMobilityBonus[3][21]=148 option.eThreatByKing=84 option.eThreatByPawnPush=52 option.eThreatByRook[1]=35 option.mMobilityBonus[1][7]=126 option.mThreatByMinor[3]=83
 ```
 
-#### 4. BayesOpt or Bayessian Optimization  
+#### 4. BayesOpt 
 `--optimizer bayesopt --bo-utility-kind poi`  
 ```
 best: option.KingAttackWeights[2]=87 option.RazorMargin=509 option.eMobilityBonus[0][7]=23 option.eMobilityBonus[3][21]=137 option.eThreatByKing=61 option.eThreatByPawnPush=53 option.eThreatByRook[1]=22 option.mMobilityBonus[1][7]=58 option.mThreatByMinor[3]=55
