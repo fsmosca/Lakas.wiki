@@ -1,17 +1,12 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.9.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
-                    [--depth DEPTH] [--optimizer OPTIMIZER] [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING]
-                    [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER]
-                    [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
-                    [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA]
-                    [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
-                    [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--budget BUDGET] [--concurrency CONCURRENCY]
-                    [--games-per-budget GAMES_PER_BUDGET] [--best-result-threshold BEST_RESULT_THRESHOLD]
-                    [--use-best-param] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
-                    [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
-                    [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM
+usage: Lakas v0.10.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--optimizer OPTIMIZER]
+                     [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE]
+                     [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE] [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
+                     [--bo-initialization BO_INITIALIZATION] [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET]
+                     [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT] [--input-data-file INPUT_DATA_FILE]
+                     [--output-data-file OUTPUT_DATA_FILE] [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM]
 
 Parameter optimizer using nevergrad library.
 
@@ -106,6 +101,11 @@ optional arguments:
                         --input-param "{'pawn': {'init': 92, 'lower': 90, 'upper': 120}}"
                         Example 2 with 2 parameters:
                         --input-param "{'pawn': {'init': 92, 'lower': 90, 'upper': 120}}, 'knight': {'init': 300, 'lower': 250, 'upper': 350}}"
+  --common-param COMMON_PARAM
+                        The parameters that will be sent to both test and base engines.
+                        Make sure that this param is not included in the input-param.
+                        Example:
+                        --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Lakas v0.9.0
+Lakas v0.10.0
 ```
