@@ -59,6 +59,12 @@ best: option.KingAttackWeights[2]=87 option.RazorMargin=509 option.eMobilityBonu
 best: option.KingAttackWeights[2]=77 option.RazorMargin=283 option.eMobilityBonus[0][7]=-9 option.eMobilityBonus[3][21]=105 option.eThreatByKing=114 option.eThreatByPawnPush=41 option.eThreatByRook[1]=47 option.mMobilityBonus[1][7]=56 option.mThreatByMinor[3]=47
 ```
 
+#### 6. SPSA 
+`--optimizer spsa` 
+```
+best: option.KingAttackWeights[2]=82 option.RazorMargin=498 option.eMobilityBonus[0][7]=15 option.eMobilityBonus[3][21]=150 option.eThreatByKing=85 option.eThreatByPawnPush=30 option.eThreatByRook[1]=54 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=80
+```
+
 ## Result table
 Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
@@ -108,6 +114,13 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>ucb</sub></th>
       <th><sub>+3.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
+    </tr>
+    <tr>
+      <th><sub>6</sub></th>
+      <th><sub>SPSA</sub></th>
+      <th><sub>n.a</sub></th>
+      <th><sub>+0.5</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
   </tbody>
 </table>
