@@ -80,6 +80,20 @@ Explore: `--bo-utility-xi 10000`
 best: option.KingAttackWeights[2]=78 option.RazorMargin=537 option.eMobilityBonus[0][7]=-3 option.eMobilityBonus[3][21]=156 option.eThreatByKing=94 option.eThreatByPawnPush=29 option.eThreatByRook[1]=18 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=93 
 ```
 
+#### 9. BayesOpt poi exploit
+Explore: `--bo-utility-xi 0.0001`  
+`--optimizer bayesopt --bo-utility-kind poi --bo-utility-xi 0.0001`
+```
+best: option.KingAttackWeights[2]=51 option.RazorMargin=100 option.eMobilityBonus[0][7]=16 option.eMobilityBonus[3][21]=250 option.eThreatByKing=116 option.eThreatByPawnPush=36 option.eThreatByRook[1]=68 option.mMobilityBonus[1][7]=45 option.mThreatByMinor[3]=146 
+```
+
+#### 10. BayesOpt poi explore
+Explore: `--bo-utility-xi 10000`  
+`--optimizer bayesopt --bo-utility-kind poi --bo-utility-xi 10000`
+```
+best: option.KingAttackWeights[2]=57 option.RazorMargin=100 option.eMobilityBonus[0][7]=5 option.eMobilityBonus[3][21]=235 option.eThreatByKing=69 option.eThreatByPawnPush=38 option.eThreatByRook[1]=53 option.mMobilityBonus[1][7]=63 option.mThreatByMinor[3]=57 
+```
+
 ## Result table
 Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
@@ -148,6 +162,20 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>8</sub></th>
       <th><sub>BayesOpt explore</sub></th>
       <th><sub>ei</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>9</sub></th>
+      <th><sub>BayesOpt exploit</sub></th>
+      <th><sub>poi</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>10</sub></th>
+      <th><sub>BayesOpt explore</sub></th>
+      <th><sub>poi</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
     </tr>
