@@ -189,8 +189,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>poi</sub></th>
       <th><sub>0.0001</sub></th>
       <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
+      <th><sub>-3.6</sub></th>
+      <th><sub>+/-6.4</sub></th>
     </tr>
     <tr>
       <th><sub>10</sub></th>
@@ -198,6 +198,24 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>poi</sub></th>
       <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>11</sub></th>
+      <th><sub>BayesOpt exploit</sub></th>
+      <th><sub>ucb</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>0.001</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>12</sub></th>
+      <th><sub>BayesOpt explore</sub></th>
+      <th><sub>ucb</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
     </tr>
