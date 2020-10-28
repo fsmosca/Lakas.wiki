@@ -135,14 +135,14 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>SPSA</sub></th>
       <th><sub>n.a</sub></th>
       <th><sub>+0.5</sub></th>
-      <th><sub>+/- 6.3</sub></th>
+      <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>7</sub></th>
       <th><sub>BayesOpt exploit</sub></th>
       <th><sub>ei</sub></th>
-      <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
+      <th><sub>+4.3</sub></th>
+      <th><sub>+/-6.4</sub></th>
     </tr>
     <tr>
       <th><sub>8</sub></th>
