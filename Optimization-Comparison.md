@@ -198,8 +198,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>poi</sub></th>
       <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
+      <th><sub>+5.1</sub></th>
+      <th><sub>+/-6.4</sub></th>
     </tr>
     <tr>
       <th><sub>11</sub></th>
