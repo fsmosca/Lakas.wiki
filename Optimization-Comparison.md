@@ -41,19 +41,20 @@ best: option.KingAttackWeights[2]=36 option.RazorMargin=568 option.eMobilityBonu
 best: option.KingAttackWeights[2]=71 option.RazorMargin=504 option.eMobilityBonus[0][7]=12 option.eMobilityBonus[3][21]=194 option.eThreatByKing=101 option.eThreatByPawnPush=39 option.eThreatByRook[1]=41 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=79
 ```
 
-#### 3. BayesOpt or Bayessian Optimization  
+#### 3. BayesOpt ei default
+BayesOpt = Bayessian Optimization
 `--optimizer bayesopt --bo-utility-kind ei`  
 ```
 best: option.KingAttackWeights[2]=0 option.RazorMargin=636 option.eMobilityBonus[0][7]=-20 option.eMobilityBonus[3][21]=148 option.eThreatByKing=84 option.eThreatByPawnPush=52 option.eThreatByRook[1]=35 option.mMobilityBonus[1][7]=126 option.mThreatByMinor[3]=83
 ```
 
-#### 4. BayesOpt 
+#### 4. BayesOpt poi default
 `--optimizer bayesopt --bo-utility-kind poi`  
 ```
 best: option.KingAttackWeights[2]=87 option.RazorMargin=509 option.eMobilityBonus[0][7]=23 option.eMobilityBonus[3][21]=137 option.eThreatByKing=61 option.eThreatByPawnPush=53 option.eThreatByRook[1]=22 option.mMobilityBonus[1][7]=58 option.mThreatByMinor[3]=55
 ```
 
-#### 5. BayesOpt 
+#### 5. BayesOpt ucb
 `--optimizer bayesopt --bo-utility-kind ucb` 
 ```
 best: option.KingAttackWeights[2]=77 option.RazorMargin=283 option.eMobilityBonus[0][7]=-9 option.eMobilityBonus[3][21]=105 option.eThreatByKing=114 option.eThreatByPawnPush=41 option.eThreatByRook[1]=47 option.mMobilityBonus[1][7]=56 option.mThreatByMinor[3]=47
@@ -63,6 +64,20 @@ best: option.KingAttackWeights[2]=77 option.RazorMargin=283 option.eMobilityBonu
 `--optimizer spsa` 
 ```
 best: option.KingAttackWeights[2]=82 option.RazorMargin=498 option.eMobilityBonus[0][7]=15 option.eMobilityBonus[3][21]=150 option.eThreatByKing=85 option.eThreatByPawnPush=30 option.eThreatByRook[1]=54 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=80
+```
+
+#### 7. BayesOpt ei exploit
+Exploit: `--bo-utility-xi 0.0001`  
+`--optimizer bayesopt --bo-utility-kind ei --bo-utility-xi 0.0001`
+```
+best: option.KingAttackWeights[2]=32 option.RazorMargin=427 option.eMobilityBonus[0][7]=13 option.eMobilityBonus[3][21]=157 option.eThreatByKing=108 option.eThreatByPawnPush=47 option.eThreatByRook[1]=37 option.mMobilityBonus[1][7]=66 option.mThreatByMinor[3]=4 
+```
+
+#### 8. BayesOpt ei explore
+Explore: `--bo-utility-xi 10000`  
+`--optimizer bayesopt --bo-utility-kind ei --bo-utility-xi 10000`
+```
+best: option.KingAttackWeights[2]=78 option.RazorMargin=537 option.eMobilityBonus[0][7]=-3 option.eMobilityBonus[3][21]=156 option.eThreatByKing=94 option.eThreatByPawnPush=29 option.eThreatByRook[1]=18 option.mMobilityBonus[1][7]=55 option.mThreatByMinor[3]=93 
 ```
 
 ## Result table
@@ -96,21 +111,21 @@ Each test has 10k games at depth 6, between default and best param from the spec
     </tr>
     <tr>
       <th><sub>3</sub></th>
-      <th><sub>BayesOpt</sub></th>
+      <th><sub>BayesOpt default</sub></th>
       <th><sub>ei</sub></th>
       <th><sub>-5.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>4</sub></th>
-      <th><sub>BayesOpt</sub></th>
+      <th><sub>BayesOpt default</sub></th>
       <th><sub>poi</sub></th>
       <th><sub>+1.8</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
     <tr>
       <th><sub>5</sub></th>
-      <th><sub>BayesOpt</sub></th>
+      <th><sub>BayesOpt default</sub></th>
       <th><sub>ucb</sub></th>
       <th><sub>+3.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
@@ -121,6 +136,20 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>n.a</sub></th>
       <th><sub>+0.5</sub></th>
       <th><sub>+/- 6.3</sub></th>
+    </tr>
+    <tr>
+      <th><sub>7</sub></th>
+      <th><sub>BayesOpt exploit</sub></th>
+      <th><sub>ei</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>8</sub></th>
+      <th><sub>BayesOpt explore</sub></th>
+      <th><sub>ei</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
     </tr>
   </tbody>
 </table>
