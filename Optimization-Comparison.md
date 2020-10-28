@@ -103,6 +103,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>TestNum</sub></th>
       <th><sub>Optimizer</sub></th>
       <th><sub>UtilityKind</sub></th>
+      <th><sub>xi</sub></th>
+      <th><sub>kappa</sub></th>
       <th><sub>Elo</sub></th>
       <th><sub>Error</sub></th>
     </tr>
@@ -113,6 +115,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>1</sub></th>
       <th><sub>OnePlusOne</sub></th>
       <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-8.1</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -120,6 +124,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>2</sub></th>
       <th><sub>TBPSA</sub></th> 
       <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>+0.6</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -127,6 +133,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>3</sub></th>
       <th><sub>BayesOpt default</sub></th>
       <th><sub>ei</sub></th>
+      <th><sub>0.0</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-5.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -134,6 +142,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>4</sub></th>
       <th><sub>BayesOpt default</sub></th>
       <th><sub>poi</sub></th>
+      <th><sub>0.0</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>+1.8</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -141,6 +151,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>5</sub></th>
       <th><sub>BayesOpt default</sub></th>
       <th><sub>ucb</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>2.576</sub></th>
       <th><sub>+3.9</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -148,6 +160,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>6</sub></th>
       <th><sub>SPSA</sub></th>
       <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>+0.5</sub></th>
       <th><sub>+/- 6.4</sub></th>
     </tr>
@@ -155,6 +169,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>7</sub></th>
       <th><sub>BayesOpt exploit</sub></th>
       <th><sub>ei</sub></th>
+      <th><sub>0.0001</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>+4.3</sub></th>
       <th><sub>+/-6.4</sub></th>
     </tr>
@@ -162,13 +178,17 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>8</sub></th>
       <th><sub>BayesOpt explore</sub></th>
       <th><sub>ei</sub></th>
+      <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
-      <th><sub>-</sub></th>
+      <th><sub>-2.1</sub></th>
+      <th><sub>+/-6.4</sub></th>
     </tr>
     <tr>
       <th><sub>9</sub></th>
       <th><sub>BayesOpt exploit</sub></th>
       <th><sub>poi</sub></th>
+      <th><sub>0.0001</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
     </tr>
@@ -176,6 +196,8 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>10</sub></th>
       <th><sub>BayesOpt explore</sub></th>
       <th><sub>poi</sub></th>
+      <th><sub>10000</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
     </tr>
