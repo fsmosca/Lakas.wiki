@@ -81,7 +81,7 @@ best: option.KingAttackWeights[2]=78 option.RazorMargin=537 option.eMobilityBonu
 ```
 
 #### 9. BayesOpt poi exploit
-Explore: `--bo-utility-xi 0.0001`  
+Exploit: `--bo-utility-xi 0.0001`  
 `--optimizer bayesopt --bo-utility-kind poi --bo-utility-xi 0.0001`
 ```
 best: option.KingAttackWeights[2]=51 option.RazorMargin=100 option.eMobilityBonus[0][7]=16 option.eMobilityBonus[3][21]=250 option.eThreatByKing=116 option.eThreatByPawnPush=36 option.eThreatByRook[1]=68 option.mMobilityBonus[1][7]=45 option.mThreatByMinor[3]=146 
