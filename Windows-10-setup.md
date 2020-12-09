@@ -4,7 +4,7 @@
 * Create game_param_tuner folder on your c or other drive. I will use my d drive. Use your windows explorer to create a folder. It would look like this.  
   `d:\game_param_tuner`
 * Download this repo, see at the top right.  
-  * Code->Download ZIP
+  * Code->Download ZIP or [this](https://github.com/fsmosca/Lakas/archive/main.zip).
 * Put the downloaded file `Lakas-main.zip` into the `game_param_tuner` folder.  
 * Run powershell as administrator.  
   * In the search box at lower left of window, type `powershell` and select `Run as administrator`. You should see this.  
