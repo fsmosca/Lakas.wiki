@@ -1,12 +1,18 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.10.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--optimizer OPTIMIZER]
-                     [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE]
-                     [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE] [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
-                     [--bo-initialization BO_INITIALIZATION] [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET]
-                     [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT] [--input-data-file INPUT_DATA_FILE]
-                     [--output-data-file OUTPUT_DATA_FILE] [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM]
+usage: Lakas v0.15.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
+                     [--depth DEPTH] [--optimizer OPTIMIZER] [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING]
+                     [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER]
+                     [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
+                     [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA]
+                     [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
+                     [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET]
+                     [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET]
+                     [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param]
+                     [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
+                     [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
+                     [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM]
 
 Parameter optimizer using nevergrad library.
 
@@ -25,7 +31,7 @@ optional arguments:
                         to be always respected increase the base time control.
                         tuner.py --depth 24 --base-time-sec 300 ...
   --optimizer OPTIMIZER
-                        Type of optimizer to use, can be oneplusone or tbpsa or bayesopt, default=oneplusone.
+                        Type of optimizer to use, can be oneplusone or tbpsa or bayesopt, or spsa, or cmaes, or ngopt, default=oneplusone.
   --oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING
                         Parameter for oneplusone optimizer, can be optimistic or random,
                         or a tuple, default=optimistic.
@@ -72,6 +78,10 @@ optional arguments:
                         Parameter for bayesopt optimizer on gaussian process regressor, default=0.001.
                         Example:
                         --optimizer bayesopt --bo-gp-param-alpha 0.05 ...
+  --spsa-scale SPSA_SCALE
+                        Parameter for spsa optimizer to increase/decrease param perturbation, default=500000.
+                        Example:
+                        --optimizer spsa --spsa-scale 600000 ...
   --budget BUDGET       Iterations to execute, default=1000.
   --concurrency CONCURRENCY
                         Number of game matches to run concurrently, default=1.
@@ -107,5 +117,5 @@ optional arguments:
                         Example:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
 
-Lakas v0.10.0
+Lakas v0.15.0
 ```
