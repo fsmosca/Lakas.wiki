@@ -94,6 +94,24 @@ Explore: `--bo-utility-xi 10000`
 best: option.KingAttackWeights[2]=57 option.RazorMargin=100 option.eMobilityBonus[0][7]=5 option.eMobilityBonus[3][21]=235 option.eThreatByKing=69 option.eThreatByPawnPush=38 option.eThreatByRook[1]=53 option.mMobilityBonus[1][7]=63 option.mThreatByMinor[3]=57 
 ```
 
+#### 11. BayesOpt ucb exploit
+
+```
+best:
+```
+
+#### 12. BayesOpt ucb explore
+
+```
+best:
+```
+
+#### 13. NGOpt
+`--optimizer ngopt`
+```
+best: option.KingAttackWeights[2]=44 option.RazorMargin=527 option.eMobilityBonus[0][7]=16 option.eMobilityBonus[3][21]=186 option.eThreatByKing=123 option.eThreatByPawnPush=32 option.eThreatByRook[1]=57 option.mMobilityBonus[1][7]=63 option.mThreatByMinor[3]=77
+```
+
 ## Result table
 Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
@@ -114,20 +132,20 @@ Each test has 10k games at depth 6, between default and best param from the spec
     <tr>
       <th><sub>1</sub></th>
       <th><sub>OnePlusOne</sub></th>
-      <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-8.1</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>2</sub></th>
       <th><sub>TBPSA</sub></th> 
-      <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>+0.6</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>3</sub></th>
@@ -136,7 +154,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>0.0</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-5.9</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>4</sub></th>
@@ -145,7 +163,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>0.0</sub></th>
       <th><sub>-</sub></th>
       <th><sub>+1.8</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>5</sub></th>
@@ -154,16 +172,16 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>-</sub></th>
       <th><sub>2.576</sub></th>
       <th><sub>+3.9</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>6</sub></th>
       <th><sub>SPSA</sub></th>
-      <th><sub>n.a</sub></th>
+      <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
       <th><sub>+0.5</sub></th>
-      <th><sub>+/- 6.4</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
       <th><sub>7</sub></th>
@@ -172,7 +190,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>0.0001</sub></th>
       <th><sub>-</sub></th>
       <th><sub>+4.3</sub></th>
-      <th><sub>+/-6.4</sub></th>
+      <th><sub>+/-6.3</sub></th>
     </tr>
     <tr>
       <th><sub>8</sub></th>
@@ -181,7 +199,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-2.1</sub></th>
-      <th><sub>+/-6.4</sub></th>
+      <th><sub>+/-6.3</sub></th>
     </tr>
     <tr>
       <th><sub>9</sub></th>
@@ -190,7 +208,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>0.0001</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-3.6</sub></th>
-      <th><sub>+/-6.4</sub></th>
+      <th><sub>+/-6.3</sub></th>
     </tr>
     <tr>
       <th><sub>10</sub></th>
@@ -199,7 +217,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
       <th><sub>+5.1</sub></th>
-      <th><sub>+/-6.4</sub></th>
+      <th><sub>+/-6.3</sub></th>
     </tr>
     <tr>
       <th><sub>11</sub></th>
@@ -218,6 +236,15 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>10000</sub></th>
       <th><sub>-</sub></th>
       <th><sub>-</sub></th>
+    </tr>
+    <tr>
+      <th><sub>13</sub></th>
+      <th><sub>NGOpt</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-2.6</sub></th>
+      <th><sub>+/- 6.3</sub></th>
     </tr>
   </tbody>
 </table>
