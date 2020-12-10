@@ -248,3 +248,9 @@ Each test has 10k games at depth 6, between default and best param from the spec
     </tr>
   </tbody>
 </table>
+
+## References
+* [BayesianOptimization](https://github.com/fmfn/BayesianOptimization/blob/master/bayes_opt/bayesian_optimization.py)
+  * poi: An acquisition method that stands for Point of Improvement.
+  * ei: An acquisition method that stands for Expected Improvement.
+  * ucb: An acquisition method that stands for Upper Confidence Bounds.
