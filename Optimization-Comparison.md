@@ -112,6 +112,12 @@ best: option.KingAttackWeights[2]=87 option.RazorMargin=440 option.eMobilityBonu
 best: option.KingAttackWeights[2]=44 option.RazorMargin=527 option.eMobilityBonus[0][7]=16 option.eMobilityBonus[3][21]=186 option.eThreatByKing=123 option.eThreatByPawnPush=32 option.eThreatByRook[1]=57 option.mMobilityBonus[1][7]=63 option.mThreatByMinor[3]=77
 ```
 
+#### 14. CMAES
+`--optimizer cmaes`
+```
+best: 
+```
+
 ## Result table
 Each test has 10k games at depth 6, between default and best param from the specified optimizer.
 
@@ -245,6 +251,15 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>-</sub></th>
       <th><sub>-2.6</sub></th>
       <th><sub>+/- 6.3</sub></th>
+    </tr>
+    <tr>
+      <th><sub>14</sub></th>
+      <th><sub>CMAES</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
+      <th><sub>-</sub></th>
     </tr>
   </tbody>
 </table>
