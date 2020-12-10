@@ -101,9 +101,9 @@ best: option.KingAttackWeights[2]=1 option.RazorMargin=428 option.eMobilityBonus
 ```
 
 #### 12. BayesOpt ucb explore
-
+`--optimizer bayesopt --bo-utility-kind ucb --bo-utility-kappa 10000`
 ```
-best:
+best: option.KingAttackWeights[2]=87 option.RazorMargin=440 option.eMobilityBonus[0][7]=14 option.eMobilityBonus[3][21]=155 option.eThreatByKing=67 option.eThreatByPawnPush=67 option.eThreatByRook[1]=25 option.mMobilityBonus[1][7]=-33 option.mThreatByMinor[3]=66
 ```
 
 #### 13. NGOpt
@@ -234,7 +234,7 @@ Each test has 10k games at depth 6, between default and best param from the spec
       <th><sub>ucb</sub></th>
       <th><sub>-</sub></th>
       <th><sub>10000</sub></th>
-      <th><sub>-</sub></th>
+      <th><sub>-2.3</sub></th>
       <th><sub>+/- 6.3</sub></th>
     </tr>
     <tr>
