@@ -1,6 +1,6 @@
 Optimizing the engine's search and evaluation parameters at the same time by hand is difficult. You can only guess what would be the result if I increase the mobility or king safety and make my late move reduction aggressive and at what max depth do I have to prune the search depth. With the help of auto optimizer this becomes more easier.
 
-This specific optimization uses the [bayesian optimization](https://github.com/fmfn/BayesianOptimization) method using UCB or Upper Confidence Bound.  
+This specific optimization uses the [bayesian optimization](https://facebookresearch.github.io/nevergrad/optimizers_ref.html?highlight=logger#nevergrad.optimization.optimizerlib.ParametrizedBO) method using UCB or Upper Confidence Bound.  
 `--optimizer bayesopt --bo-utility-kind ucb`  
 see command line section below.
 
