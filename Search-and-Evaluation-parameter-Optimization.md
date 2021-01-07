@@ -61,7 +61,7 @@ best loss: 0.425 (low is better, it starts at 0.50)
 ## Verification game test
 Run a game test between the default and optimized values at TC 30s+100ms. The optimized won by +292 wins after 2000 games.
 
-`Note that game simulations in this optimization was done at TC 15s+100ms.`
+`Note that game simulations in this optimization was done at TC 15s+100ms. See command line section.`
  
 ```
 Score of Deuterium_optimized vs Deuterium_default: 531 - 339 - 1130  [0.548] 2000
