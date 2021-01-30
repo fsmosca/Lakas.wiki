@@ -1,18 +1,14 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.15.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC]
-                     [--depth DEPTH] [--optimizer OPTIMIZER] [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING]
-                     [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER]
-                     [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
-                     [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA]
-                     [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
-                     [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET]
-                     [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET]
-                     [--best-result-threshold BEST_RESULT_THRESHOLD] [--use-best-param]
-                     [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE [--variant VARIANT]
-                     [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
-                     [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM]
+usage: Lakas v0.20.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--optimizer OPTIMIZER]
+                     [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION]
+                     [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
+                     [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
+                     [--bo-initialization BO_INITIALIZATION] [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET]
+                     [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE
+                     --opening-file-format OPENING_FILE_FORMAT [--variant VARIANT] [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
+                     [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM] [--deterministic-function]
 
 Parameter optimizer using nevergrad library.
 
@@ -88,16 +84,12 @@ optional arguments:
   --games-per-budget GAMES_PER_BUDGET
                         Number of games per iteration, default=100.
                         This should be even number.
-  --best-result-threshold BEST_RESULT_THRESHOLD
-                        When match result is this number or more, update the best param, default=0.5.
-                        When the flag --use-best-param is enabled, the best param will be used by the
-                        base engine against the test engine that uses the param from the optimizer.
-  --use-best-param      Use best param for the base engine. A param becomes best if it defeats or equalize the
-                        current best by --best-result-threshold value.
   --match-manager MATCH_MANAGER
                         Match manager name, can be cutechess or duel, default=cutechess.
   --opening-file OPENING_FILE
-                        Start opening filename in epd format.
+                        Start opening filename in pgn or epd format.
+  --opening-file-format OPENING_FILE_FORMAT
+                        Opening format can be epd or pgn.
   --variant VARIANT     Game variant, default=normal
   --input-data-file INPUT_DATA_FILE
                         Load the saved data to continue the optimization.
@@ -116,6 +108,8 @@ optional arguments:
                         Make sure that this param is not included in the input-param.
                         Example:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
+  --deterministic-function
+                        A flag to consider the objective function as deterministic.
 
-Lakas v0.15.0
+Lakas v0.20.0
 ```
