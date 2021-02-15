@@ -1,14 +1,12 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.20.0 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--optimizer OPTIMIZER]
-                     [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION]
-                     [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE] [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE]
-                     [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI]
-                     [--bo-initialization BO_INITIALIZATION] [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET]
-                     [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE
-                     --opening-file-format OPENING_FILE_FORMAT [--variant VARIANT] [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
-                     [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM] [--deterministic-function]
+usage: Lakas v0.25.2 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--move-time-ms MOVE_TIME_MS] [--optimizer OPTIMIZER]
+                     [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE]
+                     [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE] [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
+                     [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE
+                     --opening-file-format OPENING_FILE_FORMAT [--variant VARIANT] [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE] [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM
+                     [--common-param COMMON_PARAM] [--deterministic-function] [--use-best-param] [--best-result-threshold BEST_RESULT_THRESHOLD] [--cutechess-debug] [--cutechess-wait CUTECHESS_WAIT]
 
 Parameter optimizer using nevergrad library.
 
@@ -17,15 +15,17 @@ optional arguments:
   --engine ENGINE       Engine filename or engine path and filename.
   --hash HASH           Engine memory in MB, default=64.
   --base-time-sec BASE_TIME_SEC
-                        Base time in sec for time control, default=5.
+                        Base time in sec for time control. If depth is not defined this option should have a value.
   --inc-time-sec INC_TIME_SEC
-                        Increment time in sec for time control, default=0.05.
-  --depth DEPTH         The maximum search depth that the engine is allowed, default=1000.
+                        Increment time in sec for time control.
+  --depth DEPTH         The maximum search depth that the engine is allowed.
                         Example:
                         --depth 6 ...
-                        If depth is high say 24 and you want this depth
-                        to be always respected increase the base time control.
-                        tuner.py --depth 24 --base-time-sec 300 ...
+  --move-time-ms MOVE_TIME_MS
+                        The maximum search time in milliseconds. Example
+                        --move-time-ms 1000
+                        and engine is set to search at 1s. The cutechess
+                        timemargin is set at 50ms.
   --optimizer OPTIMIZER
                         Type of optimizer to use, can be oneplusone or tbpsa or bayesopt, or spsa, or cmaes, or ngopt, default=oneplusone.
   --oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING
@@ -110,6 +110,18 @@ optional arguments:
                         --common-param "{'RookOpenFile': 92, 'KnightOutpost': 300}"
   --deterministic-function
                         A flag to consider the objective function as deterministic.
+  --use-best-param      Use best param for the base engine. A param becomes best if it defeats the
+                        current best by --best-result-threshold value.
+  --best-result-threshold BEST_RESULT_THRESHOLD
+                        When match result is greater than this, update the best param, default=0.5.
+                        Only applied when the flag --use-best-param is enabled, the best param will be used by the
+                        base engine against the test engine that uses the param from the optimizer.
+  --cutechess-debug     Enable -debug flag of cutechess-cli, this will output engine logging.
+  --cutechess-wait CUTECHESS_WAIT
+                        Sets the -wait N option of cutechess-cli,
+                        that is wait N milliseconds between games,
+                        default=5000 or 5s.
 
-Lakas v0.20.0
+Lakas v0.25.2
+
 ```
