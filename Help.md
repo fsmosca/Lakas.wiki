@@ -1,7 +1,7 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.25.2 [-h] --engine ENGINE [--hash HASH] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--move-time-ms MOVE_TIME_MS] [--optimizer OPTIMIZER]
+usage: Lakas v0.29.2 [-h] --engine ENGINE [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--move-time-ms MOVE_TIME_MS] [--nodes NODES] [--optimizer OPTIMIZER]
                      [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE]
                      [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE] [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
                      [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE
@@ -13,7 +13,6 @@ Parameter optimizer using nevergrad library.
 optional arguments:
   -h, --help            show this help message and exit
   --engine ENGINE       Engine filename or engine path and filename.
-  --hash HASH           Engine memory in MB, default=64.
   --base-time-sec BASE_TIME_SEC
                         Base time in sec for time control. If depth is not defined this option should have a value.
   --inc-time-sec INC_TIME_SEC
@@ -26,6 +25,9 @@ optional arguments:
                         --move-time-ms 1000
                         and engine is set to search at 1s. The cutechess
                         timemargin is set at 50ms.
+  --nodes NODES         The maximum nodes that the engine is allowed to search. Do not use other
+                        move control like --base-time-sec or --depth or --move-time-sec example:
+                        --nodes 500 ...
   --optimizer OPTIMIZER
                         Type of optimizer to use, can be oneplusone or tbpsa or bayesopt, or spsa, or cmaes, or ngopt, default=oneplusone.
   --oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING
@@ -122,6 +124,6 @@ optional arguments:
                         that is wait N milliseconds between games,
                         default=5000 or 5s.
 
-Lakas v0.25.2
+Lakas v0.29.2
 
 ```
