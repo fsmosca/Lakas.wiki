@@ -1,18 +1,20 @@
 #### python lakas.py -h
 
 ```python
-usage: Lakas v0.29.2 [-h] --engine ENGINE [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--move-time-ms MOVE_TIME_MS] [--nodes NODES] [--optimizer OPTIMIZER]
+usage: Lakas v0.35.0 [-h] --engine ENGINE [--protocol PROTOCOL] [--base-time-sec BASE_TIME_SEC] [--inc-time-sec INC_TIME_SEC] [--depth DEPTH] [--move-time-ms MOVE_TIME_MS] [--nodes NODES] [--optimizer OPTIMIZER]
                      [--oneplusone-noise-handling ONEPLUSONE_NOISE_HANDLING] [--oneplusone-mutation ONEPLUSONE_MUTATION] [--oneplusone-crossover ONEPLUSONE_CROSSOVER] [--tbpsa-naive TBPSA_NAIVE]
                      [--tbpsa-initial-popsize TBPSA_INITIAL_POPSIZE] [--bo-utility-kind BO_UTILITY_KIND] [--bo-utility-kappa BO_UTILITY_KAPPA] [--bo-utility-xi BO_UTILITY_XI] [--bo-initialization BO_INITIALIZATION]
-                     [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --opening-file OPENING_FILE
-                     --opening-file-format OPENING_FILE_FORMAT [--variant VARIANT] [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE] [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM
-                     [--common-param COMMON_PARAM] [--deterministic-function] [--use-best-param] [--best-result-threshold BEST_RESULT_THRESHOLD] [--cutechess-debug] [--cutechess-wait CUTECHESS_WAIT]
+                     [--bo-gp-param-alpha BO_GP_PARAM_ALPHA] [--spsa-scale SPSA_SCALE] [--budget BUDGET] [--concurrency CONCURRENCY] [--games-per-budget GAMES_PER_BUDGET] [--match-manager MATCH_MANAGER] --match-manager-path
+                     MATCH_MANAGER_PATH --opening-file OPENING_FILE --opening-file-format OPENING_FILE_FORMAT [--variant VARIANT] [--input-data-file INPUT_DATA_FILE] [--output-data-file OUTPUT_DATA_FILE]
+                     [--optimizer-log-file OPTIMIZER_LOG_FILE] --input-param INPUT_PARAM [--common-param COMMON_PARAM] [--deterministic-function] [--use-best-param] [--best-result-threshold BEST_RESULT_THRESHOLD]
+                     [--cutechess-debug] [--cutechess-wait CUTECHESS_WAIT]
 
 Parameter optimizer using nevergrad library.
 
 optional arguments:
   -h, --help            show this help message and exit
   --engine ENGINE       Engine filename or engine path and filename.
+  --protocol PROTOCOL   Engine filename or engine path and filename, default=uci
   --base-time-sec BASE_TIME_SEC
                         Base time in sec for time control. If depth is not defined this option should have a value.
   --inc-time-sec INC_TIME_SEC
@@ -88,6 +90,14 @@ optional arguments:
                         This should be even number.
   --match-manager MATCH_MANAGER
                         Match manager name, can be cutechess or duel, default=cutechess.
+  --match-manager-path MATCH_MANAGER_PATH
+                        Match manager path and/or filename. Example:
+                        cutechess:
+                        --match-manager-path c:/chess/tourney_manager/cutechess/cutechess-cli.exe
+                        duel.py for xboard engines:
+                        --match-manager-path python c:/chess/tourney_manager/duel/duel.py
+                        or
+                        --match-manager-path c:/python3/python c:/chess/tourney_manager/duel/duel.py
   --opening-file OPENING_FILE
                         Start opening filename in pgn or epd format.
   --opening-file-format OPENING_FILE_FORMAT
@@ -124,6 +134,6 @@ optional arguments:
                         that is wait N milliseconds between games,
                         default=5000 or 5s.
 
-Lakas v0.29.2
+Lakas v0.35.0
 
 ```
