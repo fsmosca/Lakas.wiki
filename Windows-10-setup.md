@@ -60,6 +60,11 @@ d-----        13/10/2020   2:05 pm                Lakas-main
   `(myvenv) PS D:\game_param_tuner\Lakas-main> pip install -r requirements.txt`   
   Wait for it to finish.  
   `(myvenv) PS D:\game_param_tuner\Lakas-main>`
+
+  If there are issues with `pip install -r requirements.txt`, install the requirements individually.  
+  * pip install nevergrad
+  * pip install hiplot
+  * pip install psutil
   
 This setup is done. You can now optimize a param of an engine. Example,   
 `(myvenv) PS D:\game_param_tuner\Lakas-main> python lakas.py --optimizer oneplusone ...`
